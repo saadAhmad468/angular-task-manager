@@ -1,0 +1,20 @@
+@if (showform) {
+    <app-new-task (cancel)="formclose()" (add)="savedata($event)"/>
+}
+<section>
+    <header>
+        <h2>
+            {{ name }}'s Tasks
+        </h2>
+        <menu>
+            <button (click)="formopen()">
+                Add Task
+            </button>
+        </menu>
+    </header>
+    @for (task of selectedUserTasks; track task.id) {
+    <ul>
+        <li><app-task [task]="task" (compelete)="OncompeleteTask($event)"/></li>
+    </ul>
+}
+</section>

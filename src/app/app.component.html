@@ -1,0 +1,14 @@
+<app-header></app-header>
+<main>
+    <ul id="users">
+        @for (user of users; track user.id) {
+            <li><app-user [user]="user" (select)="SelectUser($event)"></app-user></li>
+        }
+    </ul>
+      
+    @if(selectUser){
+    <user-task [id]="selectUser.id" [name]="selectUser.name"></user-task>
+    } @else {
+        <p id="fallback">Select the user to see their task</p>
+    }
+</main>
